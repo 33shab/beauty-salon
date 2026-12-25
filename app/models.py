@@ -409,5 +409,46 @@ class Notification(Base):
     )
 
 
+class Expense(Base):
+    __tablename__ = "Expenses"
+
+    expense_id = Column(
+        Integer,
+        primary_key=True,
+        autoincrement=True
+    )
+
+    amount = Column(
+        Numeric(10, 2),
+        nullable=False
+    )
+
+    category = Column(
+        Unicode(50),
+        nullable=False
+    )
+
+    description = Column(
+        UnicodeText,
+        nullable=True
+    )
+
+    expense_date = Column(
+        DateTime,
+        nullable=False
+    )
+
+    created_at = Column(
+        DateTime,
+        server_default=text("GETDATE()")
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "amount >= 0",
+            name="CK_Expenses_Amount"
+        ),
+    )
+
 
 
